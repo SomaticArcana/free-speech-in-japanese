@@ -40,6 +40,7 @@ V.letters=()=>{const met=kanaMet();const i=kanaOpen;const kata=kScript()==="kata
    h("div",{class:"row"},i>0?h("button",{class:"btn",onclick:()=>{kanaOpen=i-1;route();}},"‹ "+kGlyph(LETTERS[i-1])):null,i<LETTERS.length-1?h("button",{class:"btn",onclick:()=>{kanaOpen=i+1;route();}},kGlyph(LETTERS[i+1])+" ›"):null));})():null;
  return h("div",{class:"stack"},
   h("div",{},h("div",{class:"eyebrow"},"Reading and writing"),h("h1",{},"Kana")),
+  h("div",{class:"seg"},h("a",{class:"chip","aria-current":"page",href:"#letters",style:"text-decoration:none"},"Kana"),h("a",{class:"chip",href:"#kanji",style:"text-decoration:none"},"First kanji")),
   h("div",{class:"card"},h("p",{},"Japanese is written in kana, sound by sound. Each lesson shows you two or three hiragana inside words you can already say. ",h("b",{},String(met.size))," of 46 met so far, shown in colour. Tap any kana to hear it and watch it written."),
    sw,h("div",{class:"row"},h("button",{class:"btn primary",onclick:()=>kanaDrill("read")},"Read drill"),h("button",{class:"btn",onclick:()=>kanaDrill("hear")},"Listening drill")),
    kata?h("p",{class:"small soft"},"Learn katakana after the hiragana feel easy. The sounds are the same 46."):null),
@@ -48,4 +49,5 @@ V.letters=()=>{const met=kanaMet();const i=kanaOpen;const kata=kScript()==="kata
    KROWS.map(([r,name])=>{const row=LETTERS.map((k,j)=>[k,j]).filter(([k])=>k.row===r&&k.ch!=="ん");if(r==="w")row.push([LETTERS[kanaIdx("ん")],kanaIdx("ん")]);
     return h("div",{class:"krow"},h("span",{class:"krl small soft"},name),row.map(([k,j])=>h("button",{class:"kcell"+(met.has(k.ch)?" met":"")+(j===i?" on":""),"aria-label":kGlyph(k)+", "+k.name+(met.has(k.ch)?", met":""),onclick:()=>{kanaOpen=j;playKana(j);route();}},h("b",{class:"heb",lang:"ja"},kGlyph(k)),h("small",{},k.name))));})),
   h("div",{class:"card"},h("h3",{},"Marks that make new sounds"),tbl(["Mark","Change","Example"],[["Two dots ゛","k to g, s to z, t to d, h to b","か ka → が ga"],["Small circle ゜","h to p","は ha → ぱ pa"],["Small ゃ ゅ ょ","joins to the kana before it","ち chi + ゃ → ちゃ cha, as in おちゃ ocha"],["Small っ","a short pause, doubling the next sound","がっこう gakkou"],["ー in katakana","holds the vowel longer","コーヒー koohii"]])),
+  writingCard(),
   h("p",{class:"small soft"},"Stroke order: KanjiVG, by Ulrich Apel and contributors, CC BY-SA 3.0."));};

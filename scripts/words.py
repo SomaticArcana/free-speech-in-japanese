@@ -105,3 +105,28 @@ P = [
 ]
 W = W + P
 PHRASES = {p[0] for p in P}
+# Unit F (counting) and Unit G (keeping a conversation going)
+F = [
+("hitotsu","ひとつ","一つ","hitotsu","one thing","numbers",["ひとつ"],"T:1"),
+("futatsu","ふたつ","二つ","futatsu","two things","numbers",["ふたつ"],"T:2"),
+("mittsu","みっつ","三つ","mittsu","three things","numbers",["みっつ"],"T:3"),
+("yottsu","よっつ","四つ","yottsu","four things","numbers",["四つ"],"T:4"),
+("itsutsu","いつつ","五つ","itsutsu","five things","numbers",["いつつ"],"T:5"),
+("hitori","ひとり","一人","hitori","one person; alone","people",["ひとり"],"user"),
+("ee","ええ","","ee","yes, mm (softer than hai)","talk",["ええ"],"mood-smile"),
+("un","うん","","un","uh-huh, yeah (casual)","talk",["うん"],"mood-happy"),
+("sou","そう","","sou","so; that's right","talk",["そう"],"check"),
+("hontou","ほんとう","本当","hontou","really; true","talk",["本当"],"mood-surprised"),
+("sugoi","すごい","凄い","sugoi","amazing; wow","describe",["すごい"],"star"),
+("daijoubu","だいじょうぶ","大丈夫","daijoubu","OK; all right","describe",["大丈夫"],"circle-check"),
+]
+W = W + F
+# Length pairs for the Length ears drill: same sounds, one held longer
+LEN = [[["l_obasan","おばさん","obasan","aunt"],["l_obaasan","おばあさん","obaasan","grandmother"]],
+       [["l_ojisan","おじさん","ojisan","uncle"],["l_ojiisan","おじいさん","ojiisan","grandfather"]],
+       [["l_biru","ビル","biru","building"],["l_biiru","ビール","biiru","beer"]],
+       [["l_yuki","ゆき","yuki","snow"],["l_yuuki","ゆうき","yuuki","courage"]],
+       [["l_oto","おと","oto","sound"],["l_otto","おっと","otto","husband"]]]
+LEN_SRC = {"l_obasan":"おばさん","l_obaasan":"おばあさん","l_ojisan":"おじさん","l_ojiisan":"おじいさん","l_biru":"ビル","l_biiru":"ビール","l_yuki":"雪","l_yuuki":"勇気","l_oto":"おと","l_otto":"おっと"}
+# First kanji: the readings recorded on their own
+KJ_SRC = {"kj_hito":"人","kj_hi":"日","kj_tsuki":"月","kj_ki":"木","kj_kawa":"川","kj_hi2":"火","kj_kuchi":"口","kj_me":"目","kj_ue":"上","kj_shita":"下"}

@@ -911,7 +911,7 @@ V.words=()=>{
    h("p",{class:"small soft"},"Lesson words enter your deck in step 2 of each lesson. Extra words are for after the lessons, or when you want more. A timed session takes your shakiest due words first.")),
   h("div",{class:"card"},h("h3",{},"Browse and listen"),h("input",{type:"search",id:"find",placeholder:"Search English, romaji or kana",style:"font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)",oninput:e=>{q=e.target.value.trim().toLowerCase();drawList();}}),seg,
    h("p",{class:"small soft"},"The part in ",h("span",{class:"hl"},"this colour")," is said on a higher note. Japanese has no stress: it goes up and down in pitch, and the pattern belongs to the word."),list),
-  pitchCard(),vocabCard(),weakCard(),
+  pitchCard(),lengthCard(),shadowCard(),vocabCard(),weakCard(),
   schedPanel(),
   tutor());
 };
@@ -984,7 +984,7 @@ V.settings=()=>{const nm=h("input",{type:"text",maxlength:"24",value:S.name||"",
   h("div",{class:"card"},h("h3",{},"Put it on your home screen"),tbl(["Device","How"],[["iPhone or iPad","Open the link in Safari, tap Share, then Add to Home Screen."],["Android","Open the link in Chrome, tap the three dots, then Add to Home screen."],["Computer","Bookmark the page, or keep it as a pinned tab."]]),h("p",{class:"small soft"},"It needs an internet connection the first time each day to load the recordings.")),
   h("div",{class:"card"},h("h3",{},"Privacy, in plain words"),tbl(["What","Where it goes"],[["Your name and learning progress","Your device, and your private space on Claude if signed in"],["Microphone recordings","Nowhere. They play back to you and are discarded when you leave the lesson"],["Tutor messages","Sent to Claude to get a reply, like any Claude chat"],["Ads, tracking, selling data","None"]])),
   h("div",{class:"card"},h("h3",{},"Contact"),h("p",{class:"small"},"Built by "+CONTACT.name+". Found a mistake or have an idea? He would like to hear it."),CONTACT.email?h("a",{class:"btn",href:"mailto:"+CONTACT.email,style:"text-decoration:none"},CONTACT.email):null,CONTACT.phone?h("a",{class:"btn",href:"tel:"+CONTACT.phone.replace(/[^0-9+]/g,""),style:"text-decoration:none"},CONTACT.phone):null),
-  h("div",{class:"card"},h("h3",{},"About and credit"),h("p",{class:"small"},"Free Speech in Japanese, revision 2. A separate study app that applies the speak-first method of Zev bar-Lev, the method Alana Shuster, PhD, teaches in her Hebrew courses, to Japanese. Bar-Lev himself wrote a Japanese mini-course with this method. Alana Shuster did not make or review this app; any mistakes are the builder's."),h("p",{class:"small"},"Recordings are by volunteer native speakers on Lingua Libre, credited by name in the Method tab. Pitch marks come from the Kanjium accent list."),h("div",{class:"row"},h("a",{class:"btn",href:"#guide",style:"text-decoration:none"},"How to study"),h("a",{class:"btn",href:"#method",style:"text-decoration:none"},"Method, research and credits"),h("button",{class:"btn",onclick:()=>{try{sessionStorage.removeItem("fsj-gate");}catch(e){}gate();}},"Show the title screen"))));};
+  h("div",{class:"card"},h("h3",{},"About and credit"),h("p",{class:"small"},"Free Speech in Japanese, revision 3. A separate study app that applies the speak-first method of Zev bar-Lev, the method Alana Shuster, PhD, teaches in her Hebrew courses, to Japanese. Bar-Lev himself wrote a Japanese mini-course with this method. Alana Shuster did not make or review this app; any mistakes are the builder's."),h("p",{class:"small"},"Recordings are by volunteer native speakers on Lingua Libre, credited by name in the Method tab. Pitch marks come from the Kanjium accent list."),h("div",{class:"row"},h("a",{class:"btn",href:"#guide",style:"text-decoration:none"},"How to study"),h("a",{class:"btn",href:"#method",style:"text-decoration:none"},"Method, research and credits"),h("button",{class:"btn",onclick:()=>{try{sessionStorage.removeItem("fsj-gate");}catch(e){}gate();}},"Show the title screen"))));};
 
 
 /* which root a word belongs to */
@@ -1017,7 +1017,7 @@ const TABS=[["today","Today","今日"],["lessons","Lessons","授業"],["words","
 function route(){G.stop();if(typeof applyLook==="function")applyLook();let k=(location.hash||"#today").slice(1);if(k==="plan")k="method";let view,tab=k;
  if(session){view=sessionView();tab=(session?session.back:location.hash).slice(1).startsWith("lesson")||k.startsWith("lesson")?"lessons":"words";}
  else{const m=k.match(/^lesson-(\d+)$/);if(m){view=lessonView(+m[1]-1);tab="lessons";}else{if(!V[k])k=tab="today";clearInterval(ftimer);view=V[k]();}}
- if(k==="roots"||k==="pitch")tab="words";if(k==="read"||k==="forms")tab="lessons";
+ if(k==="roots"||k==="pitch"||k==="length")tab="words";if(k==="kanji")tab="letters";if(k==="read"||k==="forms")tab="lessons";
  if(k.startsWith("g-"))tab="games";
  $("#app").replaceChildren(view);
  $("#tabs").replaceChildren(...TABS.map(([id,n,g])=>h("button",{class:"tab","aria-current":id===tab?"page":false,onclick:()=>{session=null;if(location.hash==="#"+id)route();else location.hash="#"+id;window.scrollTo(0,0);}},h("span",{class:"g","aria-hidden":"true"},g),n)));}

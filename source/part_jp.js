@@ -59,8 +59,9 @@ V.guide=()=>h("div",{class:"stack"},
  h("div",{class:"card"},h("h3",{},"What to expect, honestly"),tbl(["After","You can"],[
   ["Unit A, about a week","Order food and drink, greet people, ask where things are, say what is good."],
   ["Unit B","Say who you and others are, ask who someone is, say what you like."],
-  ["Units C and D, about a month in all","Tell simple stories about eating, going and seeing, say when, and ask prices."],["Unit E, about a week","Speak politely with -masu: greet, thank, and describe your day to anyone. About 95 words and phrases in all."]]),
+  ["Units C and D, about a month in all","Tell simple stories about eating, going and seeing, say when, and ask prices."],["Units E and F","Ask for things by number, count people, and keep a conversation going the Japanese way."],["Unit G, about a week","Speak politely with -masu: greet, thank, and describe your day to anyone."]]),
   h("p",{class:"small"},"Not yet in this app: the negative (-masen) and past (-mashita) endings, adjectives that change form, and kanji. Use the plain verb with friends and the -masu form with everyone else. Nothing here replaces a teacher who can hear you.")),
+ roadmapCard(),
  h("a",{class:"btn primary",href:"#cheat",style:"text-decoration:none;text-align:center"},"Open the cheat sheet"));
 
 V.cheat=()=>h("div",{class:"stack"},
@@ -76,7 +77,8 @@ V.cheat=()=>h("div",{class:"stack"},
   ["No word for \"a\" or \"the\"","neko: a cat, the cat"],
   ["は is said wa when it marks the topic; を is said o","watashi wa, ringo o"],
   ["Leave out what is obvious","Doko desu ka? Where is it? No \"it\" needed"],
-  ["ka makes a question","Gakusei desu ka? Are you a student?"]])));
+  ["ka makes a question","Gakusei desu ka? Are you a student?"]])),
+ cultureCard());
 
 V.method=()=>{const counts={};(window.WORDS||[]).forEach(w=>{if(w.a&&w.sp)counts[w.sp]=(counts[w.sp]||0)+1;});
  return h("div",{class:"stack"},
@@ -102,8 +104,8 @@ V.method=()=>{const counts={};(window.WORDS||[]).forEach(w=>{if(w.a&&w.sp)counts
    ["Listening practice with a visual accent line is a tested way to train pitch","Ochiai, JALT Journal","Coloured high part in romaji; the Pitch ears drill with a melody line"],
    ["Relying on romaji can hurt recognising the real script","Trinity College Dublin thesis on Japanese vocabulary learning","Kana always shown; romaji can be hidden"],
    ["Practice testing and spaced review beat rereading","Dunlosky and others, 2013","Word-quiz, FSRS reviews"],
-   ["Saying words aloud beats reading them silently (the production effect)","MacLeod and others","Every step is out loud"],["Studies differ on whether a hook you make yourself beats one you are given, so the app offers both","Keyword-method research (Atkinson; Levin and Pressley)","A given hook, plus a box for your own"]]),
-  h("p",{class:"small"},"Links: ",src("https://languagebazaar.sdsu.edu/SILL_Language_Lessons/","bar-Lev's SILL page"),", ",src("https://languagebazaar.sdsu.edu/Bibliog.html","his bibliography"),", ",src("https://journals.ku.edu/iallt/article/download/8533/8042","Yoshida and Fukada"),", ",src("https://www.dijtokyo.org/wp-content/uploads/2016/09/165-187_ACQUISITION-OF-JAPANESE-PITCH-ACCENT-BY-AMERICAN-LEARNERS_43-Heinrich_Sugita-11.pdf","Shport"),", ",src("https://jalt-publications.org/sites/default/files/pdf-article/jj46.2-art2.pdf","Ochiai"),", ",src("https://www.tara.tcd.ie/bitstreams/590a0eca-8705-4310-a577-2d21eebf6ca1/download","TCD thesis"),", ",src("https://cir.nii.ac.jp/crid/1390009224882398592","kana mnemonics study"),".")),
+   ["Saying words aloud beats reading them silently (the production effect)","MacLeod and others","Every step is out loud"],["Shadowing (speaking along with a native voice) improved learners' Japanese rhythm and melody","Studies in Onsei Kenkyu (2015) and Sonu (2018)","Shadowing on the Words tab; Drop-Out Duet"],["Held sounds and small pauses (っ) are hard for English speakers to hear, pauses most of all; listening training with real words helps","Motohashi-Saigo and Hardison; studies of American learners","Length ears drill"],["Japanese listeners answer constantly (aizuchi), and learners carry over their own habits","Maynard; studies of learners' listening behaviour","Unit F, Keep the talk going"],["Breaking kanji into meaningful parts helped learners remember them, though too much extra visual detail can hurt","Flaherty and Noguchi (JALT Journal); Hou and Jiang (2022)","First kanji: one character at a time, parts shown only where they help"],["The general counter -tsu covers most things up to ten","Standard teaching grammars","Unit E, Counting things"],["Studies differ on whether a hook you make yourself beats one you are given, so the app offers both","Keyword-method research (Atkinson; Levin and Pressley)","A given hook, plus a box for your own"]]),
+  h("p",{class:"small"},"Links: ",src("https://languagebazaar.sdsu.edu/SILL_Language_Lessons/","bar-Lev's SILL page"),", ",src("https://languagebazaar.sdsu.edu/Bibliog.html","his bibliography"),", ",src("https://journals.ku.edu/iallt/article/download/8533/8042","Yoshida and Fukada"),", ",src("https://www.dijtokyo.org/wp-content/uploads/2016/09/165-187_ACQUISITION-OF-JAPANESE-PITCH-ACCENT-BY-AMERICAN-LEARNERS_43-Heinrich_Sugita-11.pdf","Shport"),", ",src("https://jalt-publications.org/sites/default/files/pdf-article/jj46.2-art2.pdf","Ochiai"),", ",src("https://www.tara.tcd.ie/bitstreams/590a0eca-8705-4310-a577-2d21eebf6ca1/download","TCD thesis"),", ",src("https://cir.nii.ac.jp/crid/1390009224882398592","kana mnemonics study"),", ",src("https://www.jstage.jst.go.jp/article/onseikenkyu/19/3/19_KJ00010220645/_article/-char/ja","shadowing and rhythm"),", ",src("https://scholarspace.manoa.hawaii.edu/bitstream/10125/44179/1/13_02_motohashisaigohardison.pdf","geminate training"),", ",src("https://jalt-publications.org/sites/default/files/pdf-article/jj-20.2-art4.pdf","kanji teaching approaches"),".")),
  h("div",{class:"card"},h("h3",{},"The voices, and how they were checked"),
   h("p",{class:"small"},"Every word and kana sound is a real recording by a volunteer on Lingua Libre, a Wikimedia project. Nothing is synthesised and nothing is altered except for loudness and trimming silence."),
   h("p",{class:"small"},"To check that the voices are native and use standard Tokyo pitch, 15 recordings of word pairs that differ only in pitch were measured (for example hashi, chopsticks, against hashi, bridge). All 15 rose or fell exactly as the dictionary says, across all three speakers."),
@@ -133,3 +135,69 @@ const pitchCard=()=>h("a",{class:"card rootlink",href:"#pitch"},h("span",{class:
 /* ======================= your own memory hook: the one you make yourself sticks best ======================= */
 function myHook(id){const cur=(S.myHook||{})[id]||"";const inp=h("input",{type:"text",maxlength:"120",value:cur,placeholder:"Make your own hook (optional)","aria-label":"Your own memory hook for "+W[id].tr.toLowerCase(),class:"myhook",onchange:e=>{S.myHook=S.myHook||{};const v=e.target.value.trim();if(v)S.myHook[id]=v;else delete S.myHook[id];save();}});return inp;}
 const hookFor=id=>{const m=(S.myHook||{})[id];return m?[m]:HOOK[id];};
+
+/* ======================= First kanji: pictures that became characters (bar-Lev's semantic keys) ======================= */
+let kanjiOpen=null;
+async function playClip(id,btn){const u=await srcFor(id);if(!u)return;if(btn)btn.classList.add("playing");try{player.pause();player.src=u;player.onended=()=>btn&&btn.classList.remove("playing");await player.play();}catch(e){if(btn)btn.classList.remove("playing");}}
+V.kanji=()=>{const K=window.KANJI||[],i=kanjiOpen;
+ const det=i!=null&&K[i]?(()=>{const [c,mean,hook,clip,ws]=K[i];return h("div",{class:"card kdet",id:"kdet"},
+   h("div",{class:"row",style:"justify-content:space-between"},h("span",{class:"eyebrow"},"Kanji "+(i+1)+" of "+K.length),h("button",{class:"btn",onclick:()=>{kanjiOpen=null;route();}},"Close")),
+   h("div",{class:"row",style:"gap:18px;align-items:center"},h("div",{class:"kbig heb",lang:"ja"},c),h("div",{class:"stack",style:"gap:6px"},h("div",{style:"font-size:1.4rem;font-weight:600"},mean),clip?h("button",{class:"play",html:ICON,"aria-label":"Play the word "+mean,onclick:e=>playClip(clip,e.currentTarget)}):null)),
+   h("div",{class:"hook"},hook),strokeBox(c),
+   ws.filter(id=>W[id]).length?[h("div",{class:"eyebrow"},"In words you can already say"),h("div",{class:"row",style:"flex-wrap:wrap"},ws.filter(id=>W[id]).map(id=>h("span",{class:"row",style:"gap:6px"},playBtn(id),W[id].kj?h("span",{class:"heb",lang:"ja",style:"font-size:1.2rem"},W[id].kj):null)))]:null,
+   h("div",{class:"row"},i>0?h("button",{class:"btn",onclick:()=>{kanjiOpen=i-1;route();}},"‹ "+K[i-1][0]):null,i<K.length-1?h("button",{class:"btn",onclick:()=>{kanjiOpen=i+1;route();}},K[i+1][0]+" ›"):null));})():null;
+ return h("div",{class:"stack"},
+  h("div",{},h("div",{class:"eyebrow"},"Reading and writing"),h("h1",{},"First kanji")),
+  h("div",{class:"seg"},h("a",{class:"chip",href:"#letters",style:"text-decoration:none"},"Kana"),h("a",{class:"chip","aria-current":"page",href:"#kanji",style:"text-decoration:none"},"First kanji")),
+  h("div",{class:"card"},h("p",{},"Kanji are characters borrowed from Chinese. Many began as pictures. These 20 are pictures or simple signs, and most sit inside words you already say."),
+   h("p",{class:"small soft"},"Japanese children learn 80 kanji in first grade, and the JLPT's first level, N5, expects about 100. Start with these after the hiragana feel easy. One at a time, out loud, with the word it lives in.")),
+  det,
+  h("div",{class:"card"},h("h3",{},"The 20"),h("div",{class:"kgrid small-grid"},K.map((k,j)=>h("button",{class:"kcell"+(j===i?" on":""),"aria-label":k[0]+", "+k[1],onclick:()=>{kanjiOpen=j;if(k[3])playClip(k[3]);route();setTimeout(()=>{const e=document.getElementById("kdet");if(e)e.scrollIntoView({behavior:"smooth",block:"start"});},50);}},h("b",{class:"heb",lang:"ja"},k[0]),h("small",{},k[1].split(/[ ,]/)[0]))))),
+  h("div",{class:"card"},h("h3",{},"Keys inside bigger kanji"),h("p",{class:"small soft"},"Zev bar-Lev, who created the method, called these semantic keys: small picture parts that hint at a bigger character's meaning. Learning the parts first is how most kanji become readable. Studies of learners from alphabet languages found that breaking kanji into meaningful parts helps them remember."),
+   tbl(["Kanji","Parts","Meaning"],(window.COMBOS||[]).map(([c,p,m])=>[h("span",{class:"heb",lang:"ja",style:"font-size:1.8rem"},c),p,m]))),
+  h("p",{class:"small soft"},"Stroke order: KanjiVG, CC BY-SA 3.0."));};
+
+/* ======================= Length ears: long and short sounds change the word ======================= */
+const lengthCard=()=>h("a",{class:"card rootlink",href:"#length"},h("span",{class:"heb",lang:"ja"},"ビル ビール"),h("span",{},h("b",{},"Length ears"),h("small",{},"biru is a building, biiru is beer. Train your ear for held sounds."+(S.lenBest?" Best: "+S.lenBest+" of 10.":""))),h("span",{"aria-hidden":"true"},"›"));
+V.length=()=>{const P=window.LEN||[];const box=h("div",{class:"stack"});let i=0,right=0;const N=10;const trials=Array.from({length:N},()=>{const pr=P[Math.floor(Math.random()*P.length)];return {pr,k:Math.random()<.5?0:1};});
+ const card=x=>h("span",{class:"pcard"},h("b",{class:"heb",lang:"ja"},x[1]),h("span",{class:"tr"},x[2]),h("small",{},x[3]));
+ const play=async id=>{const u=await srcFor(id);if(u){player.src=u;player.play().catch(()=>{});}};
+ const step=()=>{if(i>=N){box.replaceChildren(h("h1",{},"Length ears"),h("div",{class:"card"},h("div",{class:"score"},String(right),h("small",{}," / "+N)),h("p",{class:"small soft"},"Held sounds count as a full beat in Japanese. When you speak, hold them twice as long as feels natural.")),h("button",{class:"btn primary",onclick:()=>route()},"Again"),h("a",{class:"btn",href:"#words",style:"text-align:center;text-decoration:none"},"Back to Words"));S.lenBest=Math.max(S.lenBest||0,right);save();return;}
+  const t=trials[i],target=t.pr[t.k];let done=false;const fb=h("p",{class:"small","aria-live":"polite"});
+  box.replaceChildren(h("div",{class:"row",style:"justify-content:space-between"},h("span",{class:"eyebrow"},"Length ears · "+(i+1)+" of "+N),h("button",{class:"btn",onclick:()=>route()},"End")),
+   h("div",{class:"card fc"},h("button",{class:"btn primary",onclick:()=>play(target[0])},"Play it again"),h("p",{class:"soft small"},"Short or held?"),fb),
+   h("div",{class:"row",style:"gap:10px"},t.pr.map((x,j)=>h("button",{class:"btn opt",style:"flex:1",onclick:e=>{if(done)return;done=true;const ok=j===t.k;if(ok)right++;e.currentTarget.style.borderColor=ok?"var(--good)":"var(--bad)";fb.textContent=(ok?"Yes. ":"No: ")+"she said "+target[1]+", "+target[3]+".";setTimeout(()=>{i++;step();},ok?1100:2400);}},card(x)))));
+  setTimeout(()=>play(target[0]),250);};
+ box.replaceChildren(h("div",{},h("div",{class:"eyebrow"},"Ear training"),h("h1",{},"Length ears")),
+  h("div",{class:"card"},h("p",{},"In Japanese every sound takes one beat, and a held sound takes two. obasan is an aunt; obaasan, with a held a, is a grandmother."),
+   h("p",{class:"small soft"},"English speakers find this hard to hear, and the small pause in words like otto (husband) is harder than a long vowel. Listening practice with real words helps, so start here."),
+   h("div",{class:"stack"},P.map(pr=>h("div",{class:"row",style:"gap:8px"},pr.map(x=>h("button",{class:"btn opt",style:"flex:1",onclick:()=>play(x[0])},card(x)))))),
+   h("button",{class:"btn primary",onclick:step},"Start: "+N+" words")));
+ return box;};
+
+/* ======================= Shadowing: speak along with her, at the same time ======================= */
+const shadowCard=()=>{const done=LESSONS.slice(0,Math.max(1,nextLesson())).map(l=>l.sample).filter(s=>s.every(id=>W[id]&&W[id].a));let on=false;const st=h("span",{class:"small soft","aria-live":"polite"},"");
+ const run=async b=>{if(on){on=false;b.textContent="Start shadowing";return;}on=true;b.textContent="Stop";for(let r=0;r<3&&on;r++)for(const s of done){if(!on)break;st.textContent=s.map(id=>W[id].tr.toLowerCase()).join(" ");await playSeq(s);await new Promise(x=>setTimeout(x,1400));}on=false;b.textContent="Start shadowing";st.textContent="";};
+ return h("div",{class:"card"},h("h3",{},"Shadowing"),h("p",{class:"small soft"},"Speak along with her at the same moment, like an echo a split second behind. Studies with learners of Japanese found shadowing improves rhythm and melody. Each of your sample sentences plays three times, with a pause to say it alone."),
+  h("button",{class:"btn primary",onclick:e=>run(e.currentTarget)},"Start shadowing"),st);};
+
+/* ======================= Writing by hand ======================= */
+const writingCard=()=>h("div",{class:"card"},h("h3",{},"Writing by hand"),tbl(["Rule","What it means"],[
+ ["Stroke order","Top to bottom, left to right, horizontal before vertical when they cross. The animations show each kana's order."],
+ ["Three stroke endings","Tome, a full stop; hane, a small flick; harai, a sweep that fades. Japan's Agency for Cultural Affairs told teachers not to be strict about which ending is used, so do not worry about perfection."],
+ ["Print is not handwriting","Fonts join or split some strokes: き and さ are usually written with a break that print hides. Copy the stroke animation, not the font."],
+ ["Squares","Every kana and kanji fills the same square. Japanese can be written left to right, or top to bottom in columns read from right to left."],
+ ["Punctuation","。 is a full stop, 、 a comma, 「 」 quotation marks. No spaces between words."]]));
+
+/* ======================= Roadmap ======================= */
+const roadmapCard=()=>h("div",{class:"card"},h("h3",{},"The long road, honestly"),
+ h("p",{class:"small soft"},"The US Foreign Service Institute rates Japanese among the hardest languages for English speakers, at about 2,200 classroom hours to professional level. Most learners track progress with the JLPT, a five-level test from N5 (easiest) to N1."),
+ tbl(["Level","Words","Kanji","Study hours from zero, no kanji background"],[["N5","about 800","about 100","325 to 600"],["N4","about 1,500","about 300","575 to 1,000"],["N3","about 3,700","about 650","950 to 1,700"],["N1","about 10,000","about 2,000","3,000 to 4,800"]]),
+ h("p",{class:"small"},"Where this app gets you: about "+(window.WORDS||[]).length+" words and phrases, all 92 kana and 20 first kanji, with a speaking habit most learners never build. That is a strong first step toward N5."));
+const cultureCard=()=>h("div",{class:"card"},h("h3",{},"How Japanese is used"),tbl(["Custom","What to do"],[
+ ["Answering while you listen","Say ee, un, sou desu ka every sentence or two. Silence can sound like you stopped listening."],
+ ["Leave out you and I","Once the topic is clear, drop it. Saying anata a lot can sound blunt."],
+ ["Names, not you","Call people by family name plus san, the polite title, for example Tanaka-san. Never put san on your own name."],
+ ["Before and after meals","itadakimasu before eating, gochisousama deshita after."],
+ ["Entering a home","Say ojama shimasu and take off your shoes at the door."],
+ ["Saying no","Japanese often avoids a flat no. chotto... (it's a bit...) with a pause usually means no."]]));

@@ -7,10 +7,10 @@ It works offline after the first visit. To install it on a phone, use Share, the
 
 | What | Detail |
 |---|---|
-| Lessons | 20, in five units: requests, the topic (wa), stories, numbers and time, polite verbs (-masu) |
-| Words | 95 words and phrases, each with a native recording and a memory hook |
-| Pitch | The high part of every word is highlighted, plus a Pitch ears listening drill |
-| Kana | 46 hiragana and 46 katakana, each with its sound, a picture hook, animated stroke order and drills |
+| Lessons | 23, in seven units: requests, the topic (wa), stories, numbers and time, counting things, listening the Japanese way (aizuchi), polite verbs (-masu) |
+| Words | 107 words and phrases, each with a native recording and a memory hook |
+| Ear training | Pitch ears (箸 vs 橋) and Length ears (ビル vs ビール), plus shadowing |
+| Writing | 46 hiragana, 46 katakana and 20 first kanji, with sounds, picture hooks, animated stroke order, drills and handwriting rules |
 | Review | FSRS spaced review, the four-second word quiz, and an evening review |
 
 Made by Joshua Stoltz. Alana Shuster did not make or review this app; any mistakes are the builder's.

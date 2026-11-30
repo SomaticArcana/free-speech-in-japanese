@@ -5,6 +5,8 @@ UNITS = [
  ["B", "As for me: the topic", "One new idea: wa (written は) names what you are talking about. Then ga, for what you like."],
  ["C", "Tell a story", "Verbs, in their plain form. One new small word per lesson: o for the thing, ni for the place, mo for also."],
  ["D", "Numbers and time, a few at a time", "The method never teaches one to ten in a row. A few numbers, then today and tomorrow, then prices."],
+ ["F", "Counting things", "Japanese has its own counting words for things. The general one, -tsu, works for almost anything up to ten. Learned a few at a time, inside requests."],
+ ["G", "Listening the Japanese way", "Japanese listeners answer all the time while the other person talks: ee, un, sou. Saying nothing sounds like you stopped listening."],
  ["E", "Polite verbs: -masu", "One new idea: the polite ending -masu. It works for every verb and every person, and it is how you speak to anyone you do not know well. Every sentence here is a native speaker saying it whole."],
 ]
 
@@ -184,4 +186,23 @@ les("E","Daily life","Say everyday actions, politely.",["kusurinomimasu","koohii
  "Compare: nomu with friends, nomimasu with everyone else. The -masu form is the polite twin of every verb you know.",["time","thing o","verb-masu"],["ima","koohiiiremasu"],
  "Tell your day politely, from leaving home to coming back.")
 
-LESSONS = L
+les("F","One, two, three things","Ask for a number of things.",["hitotsu","futatsu","mittsu"],
+ {"hitotsu":["HE TOTS one thing: hitotsu."],"futatsu":["FOOT, AT SUE: two feet, futatsu."],"mittsu":["MITTS: a pair of mitts, plus one, three: mittsu. Hold the tt."]},
+ "Thing, then the count, then kudasai. No o or ga needed. The count goes after the thing.",["thing","count","kudasai"],["koohii","mittsu","kudasai"],
+ "Order for a table of friends: two coffees, three cakes, one water.",1)
+les("F","Four, five, and one person","Count to five, and count yourself.",["yottsu","itsutsu","hitori"],
+ {"yottsu":["YACHTS: four of them, yottsu."],"itsutsu":["IT'S, IT'S, SUE: five, itsutsu."],"hitori":["HE TORI: he is alone, one person. People get their own count."]},
+ "-tsu is for things. For people, hitori is one person.",["thing / person","count"],["ringo","itsutsu","kudasai"],
+ "Look round the room and count everything up to five. Then say who is alone.")
+les("G","Keep the talk going","Show you are listening.",["ee","un","sou","hontou","sugoi","daijoubu"],
+ {"ee":["EH-EH, a soft yes: ee. Nod as you say it."],"un":["UN: the casual uh-huh, with friends."],"sou":["SO: that's so. Sou desu ka? Is that so?"],
+  "hontou":["HONEST? Really: hontou."],"sugoi":["SUE GOOEY cake? Amazing: sugoi."],"daijoubu":["DIE, JOE? BOO! No, I'm OK: daijoubu."]},
+ "While someone talks, answer every sentence or two: ee, sou desu ka, hontou, sugoi. It is not interrupting; it is listening.",["their sentence","ee / sou desu ka / sugoi"],["sou","desu","ka"],
+ "Play a recording or a video of anyone talking. Answer it out loud the whole time, the Japanese way.")
+
+# final order: counting (E), listening (F), polite verbs (G) come after unit D
+REL = {"E": "G", "F": "E", "G": "F"}
+for u in UNITS: u[0] = REL.get(u[0], u[0])
+for l in L: l["u"] = REL.get(l["u"], l["u"])
+UNITS = sorted(UNITS, key=lambda u: u[0])
+LESSONS = sorted(L, key=lambda l: l["u"])

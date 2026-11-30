@@ -41,8 +41,19 @@
   - After those fixes, every clip was recognised as its word or kana by at least one model. The exceptions are the number words, which come back as digits, and 円 (en), which sounds like the letter M.
   - こんばんは was the closest call: its k is soft, and one model heard it as 本番は.
 
+## Second research pass (revision 3)
+| Finding | Added to the app |
+|---|---|
+| Shadowing, speaking along with a native voice, improved learners' Japanese rhythm and melody (Onsei Kenkyu 2015; Sonu 2018). One semester-long study found no significant fluency gain, so the evidence is for rhythm and melody, not speed. | A Shadowing card on the Words tab |
+| Held sounds and small pauses (っ) are hard for English speakers to hear, the pauses most of all. Web-based training with real words helps (Motohashi-Saigo and Hardison). | The Length ears drill: obasan/obaasan, biru/biiru, oto/otto and more |
+| Japanese listeners answer constantly while others talk (aizuchi). Learners carry over their own habits unless it is taught (Maynard; Hatasa). | Unit F, Keep the talk going: ee, un, sou, hontou, sugoi |
+| Breaking kanji into meaningful parts helped learners remember them (Flaherty and Noguchi). Too much extra visual detail can interfere (Hou and Jiang 2022). | First kanji: 20 picture kanji tied to known words, plus bar-Lev's semantic keys inside bigger kanji |
+| The general counter -tsu covers most things up to ten. | Unit E, Counting things |
+| JLPT N5 is about 800 words and 100 kanji, roughly 325 to 600 study hours for learners with no kanji background. | A roadmap card in the Guide |
+| Tome, hane and harai stroke endings: Japan's Agency for Cultural Affairs told teachers not to be strict about them. Print fonts hide some handwritten breaks (き, さ). | A Writing by hand card in the Kana tab |
+
 ## Not yet built (honest gaps)
-Polite -masu verbs, the past tense, adjectives that change form, katakana drills, kanji, stroke-order animations, and the Hebrew app's three root-based games (which do not apply to Japanese).
+The negative (-masen) and past (-mashita) endings, adjectives that change form, more than 20 kanji, typing Japanese on a keyboard, and graded reading. Revision 2 added the polite verbs, katakana and stroke order.
 
 ## Sources
 - [bar-Lev's SILL page](https://languagebazaar.sdsu.edu/SILL_Language_Lessons/) and [bibliography](https://languagebazaar.sdsu.edu/Bibliog.html)

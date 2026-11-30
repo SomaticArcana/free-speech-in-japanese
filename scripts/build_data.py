@@ -5,6 +5,8 @@ sys.path.insert(0, R + "scripts")
 from words import W, PHRASES
 from lessons_jp import UNITS, LESSONS
 from kana_jp import KANA
+from kanji_jp import KANJI, COMBOS
+from words import LEN
 
 # ---------- pitch accent (kanjium, CC BY-SA 4.0) ----------
 acc = {}
@@ -13,7 +15,7 @@ for l in open(R + "dl_kanjium/accents.txt", encoding="utf8"):
     if len(p) >= 3: acc.setdefault(p[0], []).append((p[1], p[2]))
 MANUAL = {"kudasai": 3, "iie": 3, "arigatou": 2, "desu": 1, "ii": 1, "totemo": 0, "konnichiwa": 0, "ohayou": 0,
           "konbanwa": 0, "sumimasen": 4, "sayounara": 4, "doko": 1, "koko": 0, "anata": 2, "ikura": 1,
-          "koohii": 3, "keeki": 1, "hai": 1, "san": 0, "toire": 1, "kore": 0}
+          "koohii": 3, "keeki": 1, "ee": 1, "un": 1, "sou": 1, "hai": 1, "san": 0, "toire": 1, "kore": 0}
 PARTICLE = {"wa", "ga", "o", "ni", "mo", "ka"}
 kata2hira = lambda s: "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in s)
 
@@ -121,6 +123,6 @@ PACK = json.load(open(R + "data/pack.json")) if os.path.exists(R + "data/pack.js
 open(R + "site/data.js", "w").write("window.WORDS=" + json.dumps(WORDS, ensure_ascii=False) + ";\nwindow.CREDITS=" + json.dumps(CREDITS, ensure_ascii=False) + ";\nwindow.PACK=" + json.dumps(PACK) + ";\n")
 open(R + "site/icons.js", "w").write("window.PIC=" + json.dumps(PIC, ensure_ascii=False) + ";\n")
 open(R + "site/lessons.js", "w").write("// Lessons follow Zev bar-Lev's Sheltered Initiation Language Learning, the method Alana Shuster teaches, applied to Japanese.\nwindow.UNITS=" + json.dumps(UNITS, ensure_ascii=False) + ";\nwindow.LESSONS=" + json.dumps(LESSONS, ensure_ascii=False) + ";\n")
-open(R + "site/letters.js", "w").write("window.LETTERS=" + json.dumps(KANA_LIST := [dict(ch=k, **v) for k, v in KANA.items()], ensure_ascii=False) + ";\nwindow.ROOTS=[];window.STROKES=" + open(R + "data/strokes.json").read() + ";\nwindow.PITCH=" + json.dumps(PITCH, ensure_ascii=False) + ";\n")
+open(R + "site/letters.js", "w").write("window.LETTERS=" + json.dumps(KANA_LIST := [dict(ch=k, **v) for k, v in KANA.items()], ensure_ascii=False) + ";\nwindow.ROOTS=[];window.STROKES=" + open(R + "data/strokes.json").read() + ";\nwindow.PITCH=" + json.dumps(PITCH, ensure_ascii=False) + ";\nwindow.LEN=" + json.dumps(LEN, ensure_ascii=False) + ";\nwindow.KANJI=" + json.dumps(KANJI, ensure_ascii=False) + ";\nwindow.COMBOS=" + json.dumps(COMBOS, ensure_ascii=False) + ";\n")
 print(len(WORDS), "words,", len(LESSONS), "lessons,", len(PIC), "icons,", sum(w["a"] for w in WORDS), "with audio")
 for w in WORDS[:12]: print(w["id"], w["tr"], w["acc"])
