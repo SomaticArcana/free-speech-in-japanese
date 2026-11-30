@@ -126,6 +126,16 @@ html[data-motion="off"] .meter i.run{animation:drain 4s steps(4,end) forwards!im
 .tday .tdt small .hl{color:#fff!important;text-decoration:underline;text-underline-offset:3px}
 .tile.dark .heb[lang=ja]{white-space:nowrap;font-size:1.2rem!important}
 .kgrid.small-grid .kcell{width:44px;height:52px}
+.kstrokebox{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0}
+.kstroke{width:180px;height:180px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.kstroke .kgrid-l{stroke:var(--line);stroke-width:.6;stroke-dasharray:2 2;fill:none}
+.kstroke .kst-ghost{fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.kstroke .kst{fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.kstroke .kst-n{font-size:8px;fill:var(--accent);font-weight:700;transition:opacity .2s}
+.pcard{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}.pcard b{font-size:1.7rem;font-weight:500}.pcard small{opacity:.75}
+.pline{display:inline-flex;gap:1px;font-size:.78rem}.pline .hi,.pline .lo{padding:0 3px;border-color:var(--accent);border-style:solid;border-width:0}.pline .hi{border-top-width:2px;transform:translateY(-3px)}.pline .lo{border-bottom-width:2px}
+.myhook{width:100%;font:inherit;font-size:.9rem;padding:8px 10px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--ink)}
+html[data-night="1"] .kstroke{background:#151b40}
 
 /* ---------- night stage: shared by the eight games ---------- */
 
@@ -978,7 +988,7 @@ function sessionView(){
  if(it.mode==="pic"&&!s.show&&!s.t0)s.t0=Date.now();
  clearTimeout(qt);if(it.mode==="pic"&&!s.show)qt=setTimeout(()=>{if(session===s&&s.items[s.i]===it&&!s.show){s.show=true;s.late=true;route();}},4000);
  if(isNew||s.show)setTimeout(()=>playId(w.id,pb),250);
- const hk=HOOK[it.id];
+ const hk=hookFor(it.id);
  const front=h("div",{class:"card fc"+(s.show&&!isNew?" rev":"")},isNew?h("span",{class:"badge b-CHR"},"NEW WORD"):null,pic(w.id,"lg"),
   (isNew||s.show)?[h("div",{class:"w"},w.he),pb,h("div",{},h("div",{class:"tr",html:trHtml(w.tr)}),h("div",{style:"font-size:1.15rem;font-weight:600"},w.en)),hk?h("div",{class:"hook"},hk[0]):null]
   :[h("div",{style:"font-size:1.15rem;font-weight:600"},w.en),h("p",{class:"soft small"},"Say it in Japanese, out loud, before the bar runs out."),h("div",{class:"meter",style:"width:100%"},h("i",{class:"run"}))]);
@@ -1124,7 +1134,7 @@ function lessonView(n){
   h("div",{class:"hero slim","data-g":W[l.words[0]]?W[l.words[0]].he:""},h("div",{class:"eyebrow"},"Unit "+l.u+" · lesson "+(n+1)),h("h1",{},l.t),h("p",{},l.goal)),
   dueOld.length?h("div",{class:"card step"},h("div",{class:"steph"},h("h3",{},"Warm-up: relearn "+dueOld.length+" word"+(dueOld.length>1?"s":"")),h("span",{class:"eyebrow"},"2 min")),h("p",{class:"small soft"},"Added from research: words from earlier lessons that are due today. Get each one right once before you start. Doing this on separate days is what makes words last."),h("div",{class:"pics"},dueOld.slice(0,12).map(id=>pic(id,"sm"))),h("button",{class:"btn primary",onclick:()=>startSession(shuffle(dueOld).map(id=>({id,mode:"pic"})),"Warm-up relearn","#lesson-"+(n+1))},"Start warm-up")):null,
   stepCard(1,"Word-play",3,h("p",{class:"small soft"},"Tap each word. Listen, picture it, read the silly line, and say the word out loud twice. Silly is the point: it sticks."),
-   words.map(id=>{const w=W[id],hk=l.hook[id];return h("div",{class:"wcard"},pic(id,"md"),h("div",{class:"stack",style:"gap:6px"},h("div",{class:"row"},playBtn(id),h("div",{},h("div",{class:"tr",html:trHtml(w.tr)}),h("div",{class:"small soft"},w.en),rootChip(id)),recBtn(id)),hk?h("div",{class:"hook"},hk[0],hk[1]?h("span",{class:"badge b-TRAD",style:"margin:0 0 0 6px;display:inline-block"},"bar-Lev"):null):null));}),
+   words.map(id=>{const w=W[id],hk=l.hook[id];return h("div",{class:"wcard"},pic(id,"md"),h("div",{class:"stack",style:"gap:6px"},h("div",{class:"row"},playBtn(id),h("div",{},h("div",{class:"tr",html:trHtml(w.tr)}),h("div",{class:"small soft"},w.en),rootChip(id)),recBtn(id)),hk?h("div",{class:"hook"},hk[0]):null,myHook(id)));}),
    h("p",{class:"small soft recnote"},"Record me: say the word when the button says so. You then hear the native speaker and yourself back to back. Listen for where her voice goes up and down. People tend to rate their own accent too kindly while speaking, so listen afterwards."),
    h("button",{class:"btn"+(st.s1?"":" primary"),onclick:()=>{mark("s1");route();}},st.s1?"Step 1 finished":"I said every word out loud")),
   stepCard(2,"Word-Quiz",5,h("p",{class:"small soft"},"You are cued by the picture and the English and must say the Japanese within four seconds, the standard the method sets. Keep going until every word comes instantly. Then you match each written word to its picture."+(mixOld.length?" A few older words are mixed in on purpose.":"")),
@@ -1148,41 +1158,57 @@ function lessonView(n){
   h("p",{class:"small soft"},"One lesson a day is the pace. Each unit of four or five lessons is about a week. Review with the Words tab before each new lesson."));
 }
 let browse="talk",q="";
-/* ======================= Kana tab: the 46 hiragana, met inside words you own ======================= */
+/* ======================= Kana tab: hiragana and katakana, met inside words you own ======================= */
 let kanaOpen=null;
-const kanaIdx=ch=>LETTERS.findIndex(k=>k.ch===ch);
+const kanaIdx=ch=>LETTERS.findIndex(k=>k.ch===ch||k.kata===ch);
+const kScript=()=>S.kscript==="kata"?"kata":"hira";
+const kGlyph=k=>kScript()==="kata"?k.kata:k.ch;
 async function playKana(i,btn){const u=await srcFor("k"+String(i).padStart(2,"0"));if(!u)return;if(btn)btn.classList.add("playing");try{player.pause();player.src=u;player.playbackRate=1;player.onended=()=>btn&&btn.classList.remove("playing");await player.play();}catch(e){if(btn)btn.classList.remove("playing");}}
 function openLetter(i){kanaOpen=i;if(location.hash==="#letters"){route();setTimeout(()=>{const e=document.getElementById("kdet");if(e)e.scrollIntoView({behavior:"smooth",block:"start"});},50);}else location.hash="#letters";}
-const kanaWords=ch=>(window.WORDS||[]).filter(w=>w.a&&w.he.includes(ch));
-const kanaMet=()=>{const own=new Set(learnedIds(Math.max(0,nextLesson()-1)));const met=new Set();LESSONS.slice(0,nextLesson()).forEach(l=>(l.spot||[]).forEach(c=>met.add(c)));return met;};
+const kanaWords=k=>(window.WORDS||[]).filter(w=>w.a&&(w.he.includes(k.ch)||w.he.includes(k.kata)));
+const kanaMet=()=>{const met=new Set();LESSONS.slice(0,nextLesson()).forEach(l=>(l.spot||[]).forEach(c=>met.add(c)));return met;};
+/* stroke order, from KanjiVG (CC BY-SA 3.0): each stroke draws in turn, numbered */
+function strokeBox(ch){const st=(window.STROKES||{})[ch]||[];if(!st.length)return null;const NS="http://www.w3.org/2000/svg";
+ const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 109 109");svg.setAttribute("class","kstroke");svg.setAttribute("role","img");svg.setAttribute("aria-label","Stroke order for "+ch+", "+st.length+" stroke"+(st.length>1?"s":""));
+ const grid=document.createElementNS(NS,"path");grid.setAttribute("d","M54.5 4V105M4 54.5H105");grid.setAttribute("class","kgrid-l");svg.append(grid);
+ const paths=st.map(d=>{const g=document.createElementNS(NS,"path");g.setAttribute("d",d);g.setAttribute("class","kst-ghost");svg.append(g);const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("class","kst");svg.append(p);return p;});
+ const nums=st.map((d,i)=>{const m=d.match(/M\s*([\d.]+)[ ,]([\d.]+)/);const t=document.createElementNS(NS,"text");t.setAttribute("x",m?(+m[1]-5):5);t.setAttribute("y",m?(+m[2]-3):10);t.setAttribute("class","kst-n");t.textContent=String(i+1);svg.append(t);return t;});
+ let timers=[];const play=()=>{timers.forEach(clearTimeout);timers=[];const calm=document.documentElement.dataset.motion==="off";let t=200;
+  paths.forEach((p,i)=>{const L=p.getTotalLength?p.getTotalLength():200;p.style.transition="none";p.style.strokeDasharray=L;p.style.strokeDashoffset=calm?0:L;nums[i].style.opacity=calm?1:0;
+   if(calm)return;const dur=Math.max(380,L*9);timers.push(setTimeout(()=>{nums[i].style.opacity=1;p.style.transition="stroke-dashoffset "+dur+"ms ease-in-out";p.style.strokeDashoffset=0;},t));t+=dur+180;});};
+ const btn=h("button",{class:"btn",onclick:play},"Draw it again");const box=h("div",{class:"kstrokebox"},svg,h("div",{class:"small soft"},st.length+" stroke"+(st.length>1?"s":"")+", in this order"),btn);
+ requestAnimationFrame(()=>requestAnimationFrame(play));return box;}
 function kanaDrill(mode){const met=[...kanaMet()];const pool=(met.length>=4?met:LETTERS.slice(0,10).map(k=>k.ch)).map(kanaIdx).filter(i=>i>=0);
  const items=shuffle(pool).slice(0,12);let i=0,right=0;const box=h("div",{class:"stack"});
  const step=()=>{if(i>=items.length){box.replaceChildren(h("h1",{},"Kana drill done"),h("div",{class:"card"},h("div",{class:"score"},String(right),h("small",{}," / "+items.length)),h("p",{class:"small soft"},"Write the ones you missed five times on paper, saying each one aloud.")),h("a",{class:"btn primary",href:"#letters",onclick:()=>setTimeout(route,0),style:"text-align:center;text-decoration:none"},"Back to the kana"));return;}
   const k=items[i],K=LETTERS[k];const opts=shuffle([k,...shuffle(pool.length>=4?pool:LETTERS.map((x,j)=>j)).filter(x=>x!==k).slice(0,3)]);const fb=h("p",{class:"small","aria-live":"polite"});let done=false;
-  const pick=(o,b)=>{if(done)return;done=true;const ok=o===k;b.style.borderColor=ok?"var(--good)":"var(--bad)";if(ok)right++;S.letters[K.ch]=(S.letters[K.ch]||0)+(ok?1:0);save();fb.textContent=K.ch+" is "+K.name+". "+K.hook;playKana(k);setTimeout(()=>{i++;step();},ok?1100:2600);};
-  box.replaceChildren(h("div",{class:"row",style:"justify-content:space-between"},h("span",{class:"eyebrow"},(mode==="read"?"Read it":"Hear it")+" · "+(i+1)+" of "+items.length),h("a",{class:"btn",href:"#letters",onclick:()=>setTimeout(route,0)},"End")),
-   h("div",{class:"card fc",style:"min-height:170px"},mode==="read"?h("div",{class:"w heb",lang:"ja",style:"font-size:5rem"},K.ch):h("button",{class:"btn primary",onclick:e=>playKana(k,e.currentTarget)},"Play the sound again"),h("p",{class:"soft small"},mode==="read"?"Say it out loud, then pick its sound.":"Which kana did she say?"),fb),
-   h("div",{class:"kopts"},opts.map(o=>h("button",{class:"btn opt kopt",onclick:e=>pick(o,e.currentTarget)},mode==="read"?LETTERS[o].name:h("span",{class:"heb",lang:"ja",style:"font-size:2rem"},LETTERS[o].ch)))));
+  const pick=(o,b)=>{if(done)return;done=true;const ok=o===k;b.style.borderColor=ok?"var(--good)":"var(--bad)";if(ok)right++;const key=kGlyph(K);S.letters[key]=(S.letters[key]||0)+(ok?1:0);save();fb.textContent=kGlyph(K)+" is "+K.name+". "+(kScript()==="hira"?K.hook:"Katakana twin of "+K.ch+".");playKana(k);setTimeout(()=>{i++;step();},ok?1100:2600);};
+  box.replaceChildren(h("div",{class:"row",style:"justify-content:space-between"},h("span",{class:"eyebrow"},(mode==="read"?"Read it":"Hear it")+" · "+(kScript()==="kata"?"katakana":"hiragana")+" · "+(i+1)+" of "+items.length),h("a",{class:"btn",href:"#letters",onclick:()=>setTimeout(route,0)},"End")),
+   h("div",{class:"card fc",style:"min-height:170px"},mode==="read"?h("div",{class:"w heb",lang:"ja",style:"font-size:5rem"},kGlyph(K)):h("button",{class:"btn primary",onclick:e=>playKana(k,e.currentTarget)},"Play the sound again"),h("p",{class:"soft small"},mode==="read"?"Say it out loud, then pick its sound.":"Which kana did she say?"),fb),
+   h("div",{class:"kopts"},opts.map(o=>h("button",{class:"btn opt kopt",onclick:e=>pick(o,e.currentTarget)},mode==="read"?LETTERS[o].name:h("span",{class:"heb",lang:"ja",style:"font-size:2rem"},kGlyph(LETTERS[o]))))));
   if(mode==="hear")setTimeout(()=>playKana(k),250);};
  step();$("#app").replaceChildren(box);window.scrollTo(0,0);}
-V.letters=()=>{const met=kanaMet();const i=kanaOpen;
- const det=i!=null&&LETTERS[i]?(()=>{const K=LETTERS[i],ws=kanaWords(K.ch).slice(0,4),pb=h("button",{class:"play",html:ICON,"aria-label":"Play "+K.name,onclick:e=>playKana(i,e.currentTarget)});
-  return h("div",{class:"card kdet",id:"kdet"},h("div",{class:"row",style:"justify-content:space-between"},h("span",{class:"eyebrow"},K.row?K.row+" row":"vowels"),h("button",{class:"btn",onclick:()=>{kanaOpen=null;route();}},"Close")),
-   h("div",{class:"row",style:"gap:18px;align-items:center"},h("div",{class:"kbig heb",lang:"ja"},K.ch),h("div",{class:"stack",style:"gap:6px"},h("div",{style:"font-size:1.6rem;font-weight:600"},K.name),pb,h("div",{class:"small soft"},"Katakana: ",h("span",{class:"heb",lang:"ja",style:"font-size:1.4rem"},K.kata)))),
-   h("div",{class:"hook"},K.hook),
+V.letters=()=>{const met=kanaMet();const i=kanaOpen;const kata=kScript()==="kata";
+ const sw=h("div",{class:"seg",role:"group","aria-label":"Which kana"},[["hira","Hiragana"],["kata","Katakana"]].map(([k,n])=>h("button",{class:"chip","aria-pressed":String(kScript()===k),onclick:()=>{S.kscript=k;save();route();}},n)));
+ const det=i!=null&&LETTERS[i]?(()=>{const K=LETTERS[i],G=kGlyph(K),ws=kanaWords(K).slice(0,4),pb=h("button",{class:"play",html:ICON,"aria-label":"Play "+K.name,onclick:e=>playKana(i,e.currentTarget)});
+  return h("div",{class:"card kdet",id:"kdet"},h("div",{class:"row",style:"justify-content:space-between"},h("span",{class:"eyebrow"},(K.row?K.row+" row":"vowels")+" · "+(kata?"katakana":"hiragana")),h("button",{class:"btn",onclick:()=>{kanaOpen=null;route();}},"Close")),
+   h("div",{class:"row",style:"gap:18px;align-items:center"},h("div",{class:"kbig heb",lang:"ja"},G),h("div",{class:"stack",style:"gap:6px"},h("div",{style:"font-size:1.6rem;font-weight:600"},K.name),pb,h("div",{class:"small soft"},kata?"Hiragana: ":"Katakana: ",h("span",{class:"heb",lang:"ja",style:"font-size:1.4rem"},kata?K.ch:K.kata)))),
+   kata?h("div",{class:"hook"},"Same sound as "+K.ch+". Katakana is sharper and straighter: it is used for borrowed words like コーヒー and names from abroad."):h("div",{class:"hook"},K.hook),
+   strokeBox(G),
    ws.length?[h("div",{class:"eyebrow"},"In words you can say"),h("div",{class:"row",style:"flex-wrap:wrap"},ws.map(w=>playBtn(w.id)))]:null,
-   h("p",{class:"small soft"},"Write it five times on paper, saying it each time. Strokes go top to bottom, left to right."),
-   h("div",{class:"row"},i>0?h("button",{class:"btn",onclick:()=>{kanaOpen=i-1;route();}},"‹ "+LETTERS[i-1].ch):null,i<LETTERS.length-1?h("button",{class:"btn",onclick:()=>{kanaOpen=i+1;route();}},LETTERS[i+1].ch+" ›"):null));})():null;
+   h("p",{class:"small soft"},"Watch the strokes, trace them in the air with your finger, then write it five times on paper, saying it each time."),
+   h("div",{class:"row"},i>0?h("button",{class:"btn",onclick:()=>{kanaOpen=i-1;route();}},"‹ "+kGlyph(LETTERS[i-1])):null,i<LETTERS.length-1?h("button",{class:"btn",onclick:()=>{kanaOpen=i+1;route();}},kGlyph(LETTERS[i+1])+" ›"):null));})():null;
  return h("div",{class:"stack"},
   h("div",{},h("div",{class:"eyebrow"},"Reading and writing"),h("h1",{},"Kana")),
-  h("div",{class:"card"},h("p",{},"Japanese is written in kana, sound by sound. Each lesson shows you two or three hiragana inside words you can already say. ",h("b",{},String(met.size))," of 46 met so far, shown in colour below. Tap any kana to hear it."),
-   h("div",{class:"row"},h("button",{class:"btn primary",onclick:()=>kanaDrill("read")},"Read drill"),h("button",{class:"btn",onclick:()=>kanaDrill("hear")},"Listening drill"))),
+  h("div",{class:"card"},h("p",{},"Japanese is written in kana, sound by sound. Each lesson shows you two or three hiragana inside words you can already say. ",h("b",{},String(met.size))," of 46 met so far, shown in colour. Tap any kana to hear it and watch it written."),
+   sw,h("div",{class:"row"},h("button",{class:"btn primary",onclick:()=>kanaDrill("read")},"Read drill"),h("button",{class:"btn",onclick:()=>kanaDrill("hear")},"Listening drill")),
+   kata?h("p",{class:"small soft"},"Learn katakana after the hiragana feel easy. The sounds are the same 46."):null),
   det,
-  h("div",{class:"card"},h("h3",{},"Hiragana"),
+  h("div",{class:"card"},h("h3",{},kata?"Katakana":"Hiragana"),
    KROWS.map(([r,name])=>{const row=LETTERS.map((k,j)=>[k,j]).filter(([k])=>k.row===r&&k.ch!=="ん");if(r==="w")row.push([LETTERS[kanaIdx("ん")],kanaIdx("ん")]);
-    return h("div",{class:"krow"},h("span",{class:"krl small soft"},name),row.map(([k,j])=>h("button",{class:"kcell"+(met.has(k.ch)?" met":"")+(j===i?" on":""),"aria-label":k.ch+", "+k.name+(met.has(k.ch)?", met":""),onclick:()=>{kanaOpen=j;playKana(j);route();}},h("b",{class:"heb",lang:"ja"},k.ch),h("small",{},k.name))));})),
-  h("div",{class:"card"},h("h3",{},"Two marks that make new sounds"),tbl(["Mark","Change","Example"],[["Two dots ゛","k to g, s to z, t to d, h to b","か ka → が ga"],["Small circle ゜","h to p","は ha → ぱ pa"],["Small ゃ ゅ ょ","joins to the kana before it","ち chi + ゃ → ちゃ cha, as in おちゃ ocha"],["Small っ","a short pause, doubling the next sound","がっこう gakkou"],["ー in katakana","holds the vowel longer","コーヒー koohii"]])),
-  h("div",{class:"card"},h("h3",{},"Katakana"),h("p",{class:"small"},"The same 46 sounds in sharper shapes, used for words borrowed from other languages. You already own three: ",["koohii","keeki","toire"].map(id=>W[id]?h("span",{class:"heb",lang:"ja",style:"font-size:1.2rem;margin-inline-end:10px"},W[id].he):null),". Each kana card shows its katakana twin.")));};
+    return h("div",{class:"krow"},h("span",{class:"krl small soft"},name),row.map(([k,j])=>h("button",{class:"kcell"+(met.has(k.ch)?" met":"")+(j===i?" on":""),"aria-label":kGlyph(k)+", "+k.name+(met.has(k.ch)?", met":""),onclick:()=>{kanaOpen=j;playKana(j);route();}},h("b",{class:"heb",lang:"ja"},kGlyph(k)),h("small",{},k.name))));})),
+  h("div",{class:"card"},h("h3",{},"Marks that make new sounds"),tbl(["Mark","Change","Example"],[["Two dots ゛","k to g, s to z, t to d, h to b","か ka → が ga"],["Small circle ゜","h to p","は ha → ぱ pa"],["Small ゃ ゅ ょ","joins to the kana before it","ち chi + ゃ → ちゃ cha, as in おちゃ ocha"],["Small っ","a short pause, doubling the next sound","がっこう gakkou"],["ー in katakana","holds the vowel longer","コーヒー koohii"]])),
+  h("p",{class:"small soft"},"Stroke order: KanjiVG, by Ulrich Apel and contributors, CC BY-SA 3.0."));};
 
 function schedPanel(){const t=today(),ids=Object.keys(S.cards).filter(id=>W[id]);
  const rows=ids.map(id=>{const c=S.cards[id];return [id,recallNow(c),c.f?c.f.stability:null,c.f?c.f.difficulty:null,c.d-t];}).filter(r=>r[1]!=null).sort((p,q)=>p[1]-q[1]).slice(0,6);
@@ -1217,7 +1243,7 @@ V.words=()=>{
    h("p",{class:"small soft"},"Lesson words enter your deck in step 2 of each lesson. Extra words are for after the lessons, or when you want more. A timed session takes your shakiest due words first.")),
   h("div",{class:"card"},h("h3",{},"Browse and listen"),h("input",{type:"search",id:"find",placeholder:"Search English, romaji or kana",style:"font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)",oninput:e=>{q=e.target.value.trim().toLowerCase();drawList();}}),seg,
    h("p",{class:"small soft"},"The part in ",h("span",{class:"hl"},"this colour")," is said on a higher note. Japanese has no stress: it goes up and down in pitch, and the pattern belongs to the word."),list),
-  vocabCard(),weakCard(),
+  pitchCard(),vocabCard(),weakCard(),
   schedPanel(),
   tutor());
 };
@@ -1297,7 +1323,7 @@ V.settings=()=>{const nm=h("input",{type:"text",maxlength:"24",value:S.name||"",
   h("div",{class:"card"},h("h3",{},"Put it on your home screen"),tbl(["Device","How"],[["iPhone or iPad","Open the link in Safari, tap Share, then Add to Home Screen."],["Android","Open the link in Chrome, tap the three dots, then Add to Home screen."],["Computer","Bookmark the page, or keep it as a pinned tab."]]),h("p",{class:"small soft"},"After the first visit it also works without an internet connection.")),
   h("div",{class:"card"},h("h3",{},"Privacy, in plain words"),tbl(["What","Where it goes"],[["Your name and learning progress","Your device, and your private space on Claude if signed in"],["Microphone recordings","Nowhere. They play back to you and are discarded when you leave the lesson"],["Tutor messages","Sent to Claude to get a reply, like any Claude chat"],["Ads, tracking, selling data","None"]])),
   h("div",{class:"card"},h("h3",{},"Contact"),h("p",{class:"small"},"Built by "+CONTACT.name+". Found a mistake or have an idea? He would like to hear it."),CONTACT.email?h("a",{class:"btn",href:"mailto:"+CONTACT.email,style:"text-decoration:none"},CONTACT.email):null,CONTACT.phone?h("a",{class:"btn",href:"tel:"+CONTACT.phone.replace(/[^0-9+]/g,""),style:"text-decoration:none"},CONTACT.phone):null),
-  h("div",{class:"card"},h("h3",{},"About and credit"),h("p",{class:"small"},"Free Speech in Japanese, revision 1. A separate study app that applies the speak-first method of Zev bar-Lev, the method Alana Shuster, PhD, teaches in her Hebrew courses, to Japanese. Bar-Lev himself wrote a Japanese mini-course with this method. Alana Shuster did not make or review this app; any mistakes are the builder's."),h("p",{class:"small"},"Recordings are by volunteer native speakers on Lingua Libre, credited by name in the Method tab. Pitch marks come from the Kanjium accent list."),h("div",{class:"row"},h("a",{class:"btn",href:"#guide",style:"text-decoration:none"},"How to study"),h("a",{class:"btn",href:"#method",style:"text-decoration:none"},"Method, research and credits"),h("button",{class:"btn",onclick:()=>{try{sessionStorage.removeItem("fsj-gate");}catch(e){}gate();}},"Show the title screen"))));};
+  h("div",{class:"card"},h("h3",{},"About and credit"),h("p",{class:"small"},"Free Speech in Japanese, revision 2. A separate study app that applies the speak-first method of Zev bar-Lev, the method Alana Shuster, PhD, teaches in her Hebrew courses, to Japanese. Bar-Lev himself wrote a Japanese mini-course with this method. Alana Shuster did not make or review this app; any mistakes are the builder's."),h("p",{class:"small"},"Recordings are by volunteer native speakers on Lingua Libre, credited by name in the Method tab. Pitch marks come from the Kanjium accent list."),h("div",{class:"row"},h("a",{class:"btn",href:"#guide",style:"text-decoration:none"},"How to study"),h("a",{class:"btn",href:"#method",style:"text-decoration:none"},"Method, research and credits"),h("button",{class:"btn",onclick:()=>{try{sessionStorage.removeItem("fsj-gate");}catch(e){}gate();}},"Show the title screen"))));};
 
 
 /* which root a word belongs to */
@@ -1366,8 +1392,8 @@ V.guide=()=>h("div",{class:"stack"},
   h("p",{class:"small"},"One new lesson a day is plenty. On a busy day, do only the review. The review is what makes words stay.")),
  h("div",{class:"card"},h("h3",{},"What each tab is for"),tbl(["Tab","Use it when"],[
   ["Today","Every day: it shows the one next step."],["Lessons","You are ready for the next lesson, or want to repeat an old one."],
-  ["Words","You want to look a word up, hear it again, or run a timed review."],
-  ["Kana","You are learning to read and write: the 46 hiragana with sounds and picture hooks, and quick drills."],
+  ["Words","You want to look a word up, hear it again, run a timed review, or train your ear for pitch."],
+  ["Kana","You are learning to read and write: hiragana and katakana with sounds, picture hooks, stroke order and drills."],
   ["Games","You want more speaking practice in a different shape."]])),
  h("div",{class:"card"},h("h3",{},"Habits that work"),tbl(["Do","Why"],[
   ["Study every day, briefly","Ten minutes daily beats an hour on Sunday. Sleep between sessions is when words settle."],
@@ -1385,8 +1411,8 @@ V.guide=()=>h("div",{class:"stack"},
  h("div",{class:"card"},h("h3",{},"What to expect, honestly"),tbl(["After","You can"],[
   ["Unit A, about a week","Order food and drink, greet people, ask where things are, say what is good."],
   ["Unit B","Say who you and others are, ask who someone is, say what you like."],
-  ["Units C and D, about a month in all","Tell simple stories about eating, going and seeing, say when, and ask prices. About 75 words."]]),
-  h("p",{class:"small"},"Not yet in this app: polite verb endings (-masu), the past, adjectives that change form, katakana drills and kanji. In stories among friends the plain verb is natural; with strangers, use desu and kudasai, which you have. Nothing here replaces a teacher who can hear you.")),
+  ["Units C and D, about a month in all","Tell simple stories about eating, going and seeing, say when, and ask prices."],["Unit E, about a week","Speak politely with -masu: greet, thank, and describe your day to anyone. About 95 words and phrases in all."]]),
+  h("p",{class:"small"},"Not yet in this app: the negative (-masen) and past (-mashita) endings, adjectives that change form, and kanji. Use the plain verb with friends and the -masu form with everyone else. Nothing here replaces a teacher who can hear you.")),
  h("a",{class:"btn primary",href:"#cheat",style:"text-decoration:none;text-align:center"},"Open the cheat sheet"));
 
 V.cheat=()=>h("div",{class:"stack"},
@@ -1411,24 +1437,24 @@ V.method=()=>{const counts={};(window.WORDS||[]).forEach(w=>{if(w.a&&w.sp)counts
   h("p",{},"Yes. The method is Zev bar-Lev's Sheltered Initiation Language Learning (SILL), the one Alana Shuster teaches for Hebrew. Bar-Lev wrote SILL mini-courses for about thirty languages, Japanese among them, and published a paper on his Japanese mini-course in 1997. His own SILL website offered sample lessons in Hebrew, Italian and Japanese."),
   tbl(["SILL principle","How it lands in Japanese"],[
    ["Speak from the first minute; reading follows","Unchanged. Every lesson is spoken first; kana appear inside words you already say."],
-   ["About five words a lesson, one sample sentence","Unchanged. 16 lessons, 74 words."],
+   ["About five words a lesson, one sample sentence","Unchanged. "+LESSONS.length+" lessons, "+(window.WORDS||[]).length+" words and phrases."],
    ["One grammar idea at a time","Japanese suits this well. The small marker words (wa, ga, o, ni, mo) arrive one per lesson."],
    ["One basic verb form for every person","Even easier than Hebrew: Japanese verbs never change for I, you, he or she. This app uses the plain form, the one the dictionary lists and stories use."],
    ["Never teach lists in a row","Numbers come a few at a time (1, 3, 5, 10), days and times are mixed with other words."],
    ["Memory hooks (bar-Lev calls them associations)","Kept, and optional. Every word and every kana has a sound-alike hook."]])),
  h("div",{class:"card"},h("h3",{},"What had to change for Japanese"),tbl(["Difference from Hebrew","What the app does"],[
    ["Pitch accent. Japanese words have a fixed melody that can change the meaning (hashi: bridge or chopsticks). Most courses never teach it.","Every romaji spelling shows the high part in colour, taken from the Kanjium accent list. Step 1 asks you to copy the melody of a native voice."],
-   ["Three scripts instead of one","Hiragana first, with picture hooks. Katakana words appear as they are really written. Kanji wait."],
-   ["Polite and plain speech","Unit A uses desu and kudasai, which are polite. Stories use the plain verb, natural among friends. Polite verb endings are a later unit."],
+   ["Three scripts instead of one","Hiragana first, with picture hooks and animated stroke order. Katakana second, same sounds, same tab. Kanji wait."],
+   ["Polite and plain speech","Unit A uses desu and kudasai, which are polite. Stories use the plain verb, natural among friends. Unit E adds the polite -masu ending, one idea for every verb, taught with native recordings of whole sentences because the polite forms were only recorded inside sentences."],
    ["No stress, many long and short vowels","The guide explains doubled letters. The Blind Pilot game trains telling near-identical words apart."]])),
  h("div",{class:"card"},h("h3",{},"The research behind the extra features"),tbl(["Finding","Source","In the app"],[
    ["Picture-and-sound hooks are a long-used way to learn hiragana quickly, and have been tested in classroom studies","Quackenbush and Ohso, Hiragana in 48 Minutes (1983); later studies of kana mnemonics","Kana tab hooks (written new for this app)"],
    ["Learners do not pick up pitch accent from input alone","Shport, American learners of Tokyo Japanese","Pitch shown on every word"],
    ["Repeat-after-the-model practice improved learners' word accent, with a large effect; classroom teaching alone did not","Yoshida and Fukada, online repetition study","Record me, Drop-Out Duet"],
-   ["Listening practice with a visual accent line is a tested way to train pitch","Ochiai, JALT Journal","Coloured high part in romaji"],
+   ["Listening practice with a visual accent line is a tested way to train pitch","Ochiai, JALT Journal","Coloured high part in romaji; the Pitch ears drill with a melody line"],
    ["Relying on romaji can hurt recognising the real script","Trinity College Dublin thesis on Japanese vocabulary learning","Kana always shown; romaji can be hidden"],
    ["Practice testing and spaced review beat rereading","Dunlosky and others, 2013","Word-quiz, FSRS reviews"],
-   ["Saying words aloud beats reading them silently (the production effect)","MacLeod and others","Every step is out loud"]]),
+   ["Saying words aloud beats reading them silently (the production effect)","MacLeod and others","Every step is out loud"],["Studies differ on whether a hook you make yourself beats one you are given, so the app offers both","Keyword-method research (Atkinson; Levin and Pressley)","A given hook, plus a box for your own"]]),
   h("p",{class:"small"},"Links: ",src("https://languagebazaar.sdsu.edu/SILL_Language_Lessons/","bar-Lev's SILL page"),", ",src("https://languagebazaar.sdsu.edu/Bibliog.html","his bibliography"),", ",src("https://journals.ku.edu/iallt/article/download/8533/8042","Yoshida and Fukada"),", ",src("https://www.dijtokyo.org/wp-content/uploads/2016/09/165-187_ACQUISITION-OF-JAPANESE-PITCH-ACCENT-BY-AMERICAN-LEARNERS_43-Heinrich_Sugita-11.pdf","Shport"),", ",src("https://jalt-publications.org/sites/default/files/pdf-article/jj46.2-art2.pdf","Ochiai"),", ",src("https://www.tara.tcd.ie/bitstreams/590a0eca-8705-4310-a577-2d21eebf6ca1/download","TCD thesis"),", ",src("https://cir.nii.ac.jp/crid/1390009224882398592","kana mnemonics study"),".")),
  h("div",{class:"card"},h("h3",{},"The voices, and how they were checked"),
   h("p",{class:"small"},"Every word and kana sound is a real recording by a volunteer on Lingua Libre, a Wikimedia project. Nothing is synthesised and nothing is altered except for loudness and trimming silence."),
@@ -1436,6 +1462,29 @@ V.method=()=>{const counts={};(window.WORDS||[]).forEach(w=>{if(w.a&&w.sp)counts
   tbl(["Speaker","Recordings in the app","Licence"],Object.entries(counts).map(([k,n])=>[k,String(n),(window.CREDITS||{})[k]||""]).concat([["Fukujinzuke (kana sounds)","46","CC BY 4.0"]])),
   h("p",{class:"small soft"},"Pitch data: Kanjium accent list (CC BY-SA 4.0). Icons: Tabler Icons (MIT). Scheduler: ts-fsrs (MIT).")),
  inspection());};
+
+/* ======================= Pitch ears: same sounds, different melody ======================= */
+const pitchLine=tr=>{const ms=tr.match(/[A-Z]+|[a-z]+/g)||[];return h("span",{class:"pline","aria-hidden":"true"},ms.map(m=>h("span",{class:m===m.toUpperCase()?"hi":"lo"},m.toLowerCase())));};
+V.pitch=()=>{const P=window.PITCH||[];const box=h("div",{class:"stack"});let i=0,right=0;const N=10;const trials=Array.from({length:N},()=>{const pr=P[Math.floor(Math.random()*P.length)];return {pr,k:Math.random()<.5?0:1};});
+ const card=x=>h("span",{class:"pcard"},h("b",{class:"heb",lang:"ja"},x[1]),h("span",{class:"tr",html:trHtml(x[2])}),pitchLine(x[2]),h("small",{},x[3]));
+ const intro=()=>box.replaceChildren(h("div",{},h("div",{class:"eyebrow"},"Ear training"),h("h1",{},"Pitch ears")),
+  h("div",{class:"card"},h("p",{},"Japanese words have a melody. Some pairs sound the same except for it: hashi said high-low is chopsticks, low-high is bridge."),
+   h("p",{class:"small soft"},"You hear one word and pick which one she said. All ten recordings are by the same native speaker, and each pair was checked by measuring her pitch. Research on learners of Japanese found that this kind of listening practice, with a picture of the melody, is what teaches pitch; hearing Japanese alone does not."),
+   h("div",{class:"stack"},P.map(pr=>h("div",{class:"row",style:"gap:8px"},pr.map(x=>h("button",{class:"btn opt",style:"flex:1",onclick:async e=>{const u=await srcFor(x[0]);if(u){player.src=u;player.play().catch(()=>{});}}},card(x)))))),
+   h("button",{class:"btn primary",onclick:step},"Start: "+N+" words")));
+ const step=()=>{if(i>=N){box.replaceChildren(h("h1",{},"Pitch ears"),h("div",{class:"card"},h("div",{class:"score"},String(right),h("small",{}," / "+N)),h("p",{class:"small soft"},right>=9?"Your ears hear Japanese melody. Copy it when you speak.":"Normal for a beginner. A few rounds on different days and it starts to click.")),h("button",{class:"btn primary",onclick:()=>{route();}},"Again"),h("a",{class:"btn",href:"#words",style:"text-align:center;text-decoration:none"},"Back to Words"));S.pitchBest=Math.max(S.pitchBest||0,right);save();return;}
+  const t=trials[i],target=t.pr[t.k];let done=false;const fb=h("p",{class:"small","aria-live":"polite"});
+  const play=async()=>{const u=await srcFor(target[0]);if(u){player.src=u;player.play().catch(()=>{});}};
+  box.replaceChildren(h("div",{class:"row",style:"justify-content:space-between"},h("span",{class:"eyebrow"},"Pitch ears · "+(i+1)+" of "+N),h("button",{class:"btn",onclick:()=>route()},"End")),
+   h("div",{class:"card fc"},h("button",{class:"btn primary",onclick:play},"Play it again"),h("p",{class:"soft small"},"Which one did she say?"),fb),
+   h("div",{class:"row",style:"gap:10px"},t.pr.map((x,j)=>h("button",{class:"btn opt",style:"flex:1",onclick:e=>{if(done)return;done=true;const ok=j===t.k;if(ok)right++;e.currentTarget.style.borderColor=ok?"var(--good)":"var(--bad)";fb.textContent=(ok?"Yes. ":"No: ")+"she said "+target[1]+", "+target[3]+".";setTimeout(()=>{i++;step();},ok?1100:2400);}},card(x)))));
+  setTimeout(play,250);};
+ intro();return box;};
+const pitchCard=()=>h("a",{class:"card rootlink",href:"#pitch"},h("span",{class:"heb",lang:"ja"},"箸 橋"),h("span",{},h("b",{},"Pitch ears"),h("small",{},"Same sounds, different melody. Train your ear in two minutes."+(S.pitchBest?" Best: "+S.pitchBest+" of 10.":""))),h("span",{"aria-hidden":"true"},"›"));
+
+/* ======================= your own memory hook: the one you make yourself sticks best ======================= */
+function myHook(id){const cur=(S.myHook||{})[id]||"";const inp=h("input",{type:"text",maxlength:"120",value:cur,placeholder:"Make your own hook (optional)","aria-label":"Your own memory hook for "+W[id].tr.toLowerCase(),class:"myhook",onchange:e=>{S.myHook=S.myHook||{};const v=e.target.value.trim();if(v)S.myHook[id]=v;else delete S.myHook[id];save();}});return inp;}
+const hookFor=id=>{const m=(S.myHook||{})[id];return m?[m]:HOOK[id];};
 
 /* ======================= LIVING LETTER ENGINE (rev 30) =======================
    Every hero Hebrew word on the night stage is drawn by light. The browser shapes the word
@@ -2137,7 +2186,7 @@ const TABS=[["today","Today","今日"],["lessons","Lessons","授業"],["words","
 function route(){G.stop();if(typeof applyLook==="function")applyLook();let k=(location.hash||"#today").slice(1);if(k==="plan")k="method";let view,tab=k;
  if(session){view=sessionView();tab=(session?session.back:location.hash).slice(1).startsWith("lesson")||k.startsWith("lesson")?"lessons":"words";}
  else{const m=k.match(/^lesson-(\d+)$/);if(m){view=lessonView(+m[1]-1);tab="lessons";}else{if(!V[k])k=tab="today";clearInterval(ftimer);view=V[k]();}}
- if(k==="roots")tab="words";if(k==="read"||k==="forms")tab="lessons";
+ if(k==="roots"||k==="pitch")tab="words";if(k==="read"||k==="forms")tab="lessons";
  if(k.startsWith("g-"))tab="games";
  $("#app").replaceChildren(view);
  $("#tabs").replaceChildren(...TABS.map(([id,n,g])=>h("button",{class:"tab","aria-current":id===tab?"page":false,onclick:()=>{session=null;if(location.hash==="#"+id)route();else location.hash="#"+id;window.scrollTo(0,0);}},h("span",{class:"g","aria-hidden":"true"},g),n)));}

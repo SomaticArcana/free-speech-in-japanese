@@ -85,7 +85,7 @@ t = cut(t, '  h("div",{class:"card"},h("h3",{},"About and credit")', '];\n\n', '
 t = re.sub(r'h\("div",\{class:"card"\},h\("h3",\{\},"About and credit"\).*?"Show the title screen"\)\)\)\);\};',
            lambda m: 'h("div",{class:"card"},h("h3",{},"About and credit"),h("p",{class:"small"},"Free Speech in Japanese, revision 2. A separate study app that applies the speak-first method of Zev bar-Lev, the method Alana Shuster, PhD, teaches in her Hebrew courses, to Japanese. Bar-Lev himself wrote a Japanese mini-course with this method. Alana Shuster did not make or review this app; any mistakes are the builder\'s."),h("p",{class:"small"},"Recordings are by volunteer native speakers on Lingua Libre, credited by name in the Method tab. Pitch marks come from the Kanjium accent list."),h("div",{class:"row"},h("a",{class:"btn",href:"#guide",style:"text-decoration:none"},"How to study"),h("a",{class:"btn",href:"#method",style:"text-decoration:none"},"Method, research and credits"),h("button",{class:"btn",onclick:()=>{try{sessionStorage.removeItem("fsj-gate");}catch(e){}gate();}},"Show the title screen"))));};',
            t, count=1, flags=re.S)
-assert "Free Speech in Japanese, revision 1" in t
+assert "Free Speech in Japanese, revision 2" in t
 t = rep(t, '"Night mode uses the games\' night stage: deep blue, Hebrew in gold."', '"Night mode uses the games\' night stage: deep blue, Japanese in gold."')
 # gate
 t = rep(t, 'alt:"Free Speech in Hebrew logo: a speech bubble holding the letter alef"', 'alt:"Free Speech in Japanese logo: a speech bubble holding the kana a"')
